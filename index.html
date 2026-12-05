@@ -3,200 +3,347 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peraga Interaktif Bentuk Akar</title>
+  <title>Peraga Interaktif Bentuk Akar - Model Luas Persegi</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { margin: 0; padding: 20px; background: #e2e8f0; color: #0f172a; }
-    .container { max-width: 980px; margin: 0 auto; }
-    h1 { text-align: center; font-size: 23px; margin: 0 0 18px 0; color: #090d16; }
-    .card { background: #fff; border-radius: 12px; padding: 20px; border: 2px solid #94a3b8; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .hint { text-align: center; margin-bottom: 14px; }
-    .badge { display: inline-block; background: #d97706; color: #fff; font-size: 13px; font-weight: bold; padding: 6px 16px; border-radius: 20px; }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-    .lbl { min-width: 210px; font-weight: bold; font-size: 15px; }
-    .inp { flex: 1; min-width: 200px; }
-    input[type="range"] { width: 100%; cursor: pointer; height: 8px; }
-    #sliderA { accent-color: #1d4ed8; }
-    #sliderB { accent-color: #047857; }
-    .side { min-width: 170px; text-align: right; font-size: 15px; }
-    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 2px solid #cbd5e1; }
-    button { padding: 9px 14px; border: 2px solid #334155; background: #f1f5f9; color: #0f172a; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
-    button:hover { background: #1e293b; color: #fff; }
-    button.purple { background: #6d28d9; color: #fff; border-color: #4c1d95; }
-    canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-    .box-hasil { background: #1e3a8a; color: #fff; border-radius: 12px; padding: 16px; text-align: center; font-size: 18px; font-weight: bold; border: 2px solid #172554; }
-    .box-tanya { background: #b45309; border-color: #78350f; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #e2e8f0;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #090d16;
+      font-weight: 800;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+      border: 2px solid #94a3b8;
+      margin-bottom: 18px;
+    }
+    .hint-wrapper {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .hint-badge {
+      display: inline-block;
+      background: #d97706;
+      color: #ffffff;
+      border: 2px solid #b45309;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 20px;
+      animation: bounce 1.8s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .slider-label {
+      min-width: 220px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .slider-input {
+      flex: 1;
+      min-width: 220px;
+    }
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      height: 8px;
+      border-radius: 5px;
+    }
+    #sliderA {
+      accent-color: #1d4ed8;
+    }
+    #sliderB {
+      accent-color: #047857;
+    }
+    .slider-side {
+      min-width: 175px;
+      text-align: right;
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px solid #cbd5e1;
+    }
+    button {
+      padding: 10px 16px;
+      border: 2px solid #334155;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background: #1e293b;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    button.btn-toggle {
+      background: #6d28d9;
+      color: #ffffff;
+      border-color: #4c1d95;
+    }
+    button.btn-toggle:hover {
+      background: #5b21b6;
+    }
+    .canvas-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      text-align: center;
+      padding: 6px 0;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .conclusion {
+      background: #1e3a8a;
+      border: 2px solid #172554;
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
+    }
+    .conclusion.hidden-mode {
+      background: #b45309;
+      border-color: #78350f;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
+
 <div class="container">
-  <h1>Peraga Interaktif: Penjumlahan Bentuk Akar vs Akar Penjumlahan</h1>
+  <header>
+    <h1>Peraga Interaktif: Penjumlahan Bentuk Akar vs Akar Penjumlahan</h1>
+  </header>
+
   <div class="card">
-    <div class="hint"><span class="badge" id="hintBadge">Coba geser pengatur luas persegi di bawah ini!</span></div>
-    <div class="row">
-      <div class="lbl">Persegi A (Biru) - Luas a = <span id="valA">9</span></div>
-      <div class="inp"><input type="range" id="sliderA" min="1" max="36" value="9" oninput="geser()"></div>
-      <div class="side">Sisi: <strong>&radic;<span id="valA2">9</span> = <span id="sAVal">3</span></strong></div>
+    <div class="hint-wrapper">
+      <div class="hint-badge" id="hintBadge">&#128073; Coba geser pengatur luas persegi di bawah ini!</div>
     </div>
-    <div class="row">
-      <div class="lbl">Persegi B (Hijau) - Luas b = <span id="valB">16</span></div>
-      <div class="inp"><input type="range" id="sliderB" min="1" max="36" value="16" oninput="geser()"></div>
-      <div class="side">Sisi: <strong>&radic;<span id="valB2">16</span> = <span id="sBVal">4</span></strong></div>
+
+    <div class="slider-row">
+      <div class="slider-label">Persegi A (Biru) - Luas a = <span id="valA">9</span></div>
+      <div class="slider-input">
+        <input type="range" id="sliderA" min="1" max="36" value="9" step="1">
+      </div>
+      <div class="slider-side">Panjang sisi: <strong>&radic;<span id="valA2">9</span> = <span id="sideAVal">3</span></strong></div>
     </div>
-    <div class="btns">
-      <button type="button" onclick="pilih(9,16)">Kuadrat Sempurna (9 &amp; 16)</button>
-      <button type="button" onclick="pilih(2,3)">Akar Irasional (2 &amp; 3)</button>
-      <button type="button" onclick="pilih(5,5)">Bilangan Sama (5 &amp; 5)</button>
-      <button type="button" class="purple" onclick="sembunyi()" id="btnTgl">Sembunyikan Persegi Gabungan</button>
+
+    <div class="slider-row">
+      <div class="slider-label">Persegi B (Hijau) - Luas b = <span id="valB">16</span></div>
+      <div class="slider-input">
+        <input type="range" id="sliderB" min="1" max="36" value="16" step="1">
+      </div>
+      <div class="slider-side">Panjang sisi: <strong>&radic;<span id="valB2">16</span> = <span id="sideBVal">4</span></strong></div>
+    </div>
+
+    <div class="presets">
+      <button onclick="setValues(9, 16)">Kuadrat Sempurna (9 &amp; 16)</button>
+      <button onclick="setValues(2, 3)">Akar Irasional (2 &amp; 3)</button>
+      <button onclick="setValues(5, 5)">Bilangan Sama (5 &amp; 5)</button>
+      <button class="btn-toggle" onclick="toggleRight()" id="btnToggle">&#128065; Sembunyikan Persegi Gabungan</button>
     </div>
   </div>
-  <div class="card"><canvas id="kanvas" width="920" height="400"></canvas></div>
-  <div class="box-hasil" id="hasilBox">Terbukti: &radic;9 + &radic;16 (7) &ne; &radic;(9 + 16) (5)</div>
+
+  <div class="card">
+    <div class="canvas-wrapper">
+      <canvas id="peragaCanvas" width="940" height="410"></canvas>
+    </div>
+  </div>
+
+  <div class="conclusion" id="conclusionBox">
+    Terbukti: &radic;9 + &radic;16 (7) &ne; &radic;(9 + 16) (5)
+  </div>
 </div>
+
 <script>
-  var tampilKanan = true;
-  var sudahGeser = false;
-  var AKAR = "\u221A";
-  var BEDA = "\u2260";
+  const canvas = document.getElementById('peragaCanvas');
+  const ctx = canvas.getContext('2d');
+  const sliderA = document.getElementById('sliderA');
+  const sliderB = document.getElementById('sliderB');
+  const hintBadge = document.getElementById('hintBadge');
+  let showRight = true;
+  let userInteracted = false;
 
-  function tandai() {
-    if (!sudahGeser) {
-      sudahGeser = true;
-      var b = document.getElementById("hintBadge");
-      b.style.background = "#047857";
-      b.innerHTML = "Bagus! Bandingkan panjang garis alas kiri dan kanan.";
+  function markInteracted() {
+    if (!userInteracted) {
+      userInteracted = true;
+      hintBadge.style.background = "#047857";
+      hintBadge.style.color = "#ffffff";
+      hintBadge.style.borderColor = "#064e3b";
+      hintBadge.style.animation = "none";
+      hintBadge.innerHTML = "&#10004; Bagus! Bandingkan total panjang alas kiri dan kanan.";
     }
   }
-  function geser() { tandai(); gambar(); }
-  function pilih(a, b) {
-    tandai();
-    document.getElementById("sliderA").value = a;
-    document.getElementById("sliderB").value = b;
-    gambar();
-  }
-  function sembunyi() {
-    tandai();
-    tampilKanan = !tampilKanan;
-    document.getElementById("btnTgl").innerHTML = tampilKanan ? "Sembunyikan Persegi Gabungan" : "Tampilkan Persegi Gabungan";
-    gambar();
-  }
-  function angka(n) { return (n % 1 === 0) ? n.toString() : n.toFixed(2); }
 
-  function kotak(ctx, x, y, ukuran, sisi, warnaIsi, warnaGaris) {
-    ctx.fillStyle = warnaIsi;
-    ctx.strokeStyle = warnaGaris;
-    ctx.lineWidth = 3;
-    ctx.fillRect(x, y, ukuran, ukuran);
-    if (sisi % 1 === 0 && sisi <= 10) {
-      ctx.strokeStyle = "rgba(255,255,255,0.85)";
-      ctx.lineWidth = 2;
-      var step = ukuran / sisi;
-      for (var i = 1; i < sisi; i++) {
-        ctx.beginPath(); ctx.moveTo(x + i * step, y); ctx.lineTo(x + i * step, y + ukuran); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x, y + i * step); ctx.lineTo(x + ukuran, y + i * step); ctx.stroke();
-      }
-    }
-    ctx.strokeStyle = warnaGaris;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(x, y, ukuran, ukuran);
+  function setValues(a, b) {
+    markInteracted();
+    sliderA.value = a;
+    sliderB.value = b;
+    draw();
   }
 
-  function garisUkur(ctx, x1, x2, y, teks) {
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(x1, y - 6); ctx.lineTo(x1, y + 6);
-    ctx.moveTo(x1, y); ctx.lineTo(x2, y);
-    ctx.moveTo(x2, y - 6); ctx.lineTo(x2, y + 6);
-    ctx.stroke();
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 14px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText(teks, (x1 + x2) / 2, y + 22);
+  function toggleRight() {
+    markInteracted();
+    showRight = !showRight;
+    document.getElementById('btnToggle').innerHTML = showRight 
+      ? "&#128065; Sembunyikan Persegi Gabungan" 
+      : "&#128065; Tampilkan Persegi Gabungan";
+    draw();
   }
 
-  function gambar() {
-    var c = document.getElementById("kanvas");
-    var ctx = c.getContext("2d");
-    var a = parseInt(document.getElementById("sliderA").value, 10);
-    var b = parseInt(document.getElementById("sliderB").value, 10);
-    var sA = Math.sqrt(a);
-    var sB = Math.sqrt(b);
-    var sC = Math.sqrt(a + b);
+  function formatNum(num) {
+    return Number.isInteger(num) ? num.toString() : num.toFixed(2);
+  }
 
-    document.getElementById("valA").innerHTML = a;
-    document.getElementById("valA2").innerHTML = a;
-    document.getElementById("sAVal").innerHTML = angka(sA);
-    document.getElementById("valB").innerHTML = b;
-    document.getElementById("valB2").innerHTML = b;
-    document.getElementById("sBVal").innerHTML = angka(sB);
-
-    var totalSisi = sA + sB;
-    var skala = 29;
-    var alasY = 305;
-    ctx.clearRect(0, 0, c.width, c.height);
-
-    ctx.strokeStyle = "#94a3b8";
+  function drawGrid(x, y, size, countSide) {
+    if (!Number.isInteger(countSide) || countSide > 10) return;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
     ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(480, 15); ctx.lineTo(480, 385); ctx.stroke();
+    const step = size / countSide;
+    for (let i = 1; i < countSide; i++) {
+      ctx.beginPath();
+      ctx.moveTo(x + i * step, y);
+      ctx.lineTo(x + i * step, y + size);
+      ctx.stroke();
 
-    var wA = sA * skala;
-    var wB = sB * skala;
-    var jarak = 12;
-    var kiriX = 240 - (wA + jarak + wB) / 2;
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 16px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("1. Penjumlahan Bentuk Akar: " + AKAR + a + " + " + AKAR + b, 240, 32);
-    ctx.fillStyle = "#334155";
-    ctx.font = "14px Arial";
-    ctx.fillText("Menjumlahkan panjang sisi = " + angka(sA) + " + " + angka(sB) + " = " + angka(totalSisi), 240, 55);
-
-    kotak(ctx, kiriX, alasY - wA, wA, sA, "#2563eb", "#1e3a8a");
-    ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 13px Arial";
-    ctx.fillText("L = " + a, kiriX + wA / 2, alasY - wA - 8);
-    ctx.fillText(AKAR + a, kiriX + wA / 2, alasY + 20);
-
-    var bx = kiriX + wA + jarak;
-    kotak(ctx, bx, alasY - wB, wB, sB, "#10b981", "#065f46");
-    ctx.fillStyle = "#065f46"; ctx.font = "bold 13px Arial";
-    ctx.fillText("L = " + b, bx + wB / 2, alasY - wB - 8);
-    ctx.fillText(AKAR + b, bx + wB / 2, alasY + 20);
-
-    garisUkur(ctx, kiriX, bx + wB, alasY + 44, "Total Panjang = " + angka(totalSisi));
-
-    var wC = sC * skala;
-    var kananX = 700 - wC / 2;
-    var box = document.getElementById("hasilBox");
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 16px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("2. Akar Penjumlahan: " + AKAR + "(" + a + " + " + b + ") = " + AKAR + (a + b), 700, 32);
-
-    if (tampilKanan) {
-      ctx.fillStyle = "#334155"; ctx.font = "14px Arial";
-      ctx.fillText("Menggabungkan luas dulu = " + AKAR + (a + b) + " = " + angka(sC), 700, 55);
-      kotak(ctx, kananX, alasY - wC, wC, sC, "#7c3aed", "#4c1d95");
-      ctx.fillStyle = "#4c1d95"; ctx.font = "bold 13px Arial";
-      ctx.fillText("L = " + (a + b), 700, alasY - wC - 8);
-      ctx.fillText(AKAR + (a + b), 700, alasY + 20);
-      garisUkur(ctx, kananX, kananX + wC, alasY + 44, "Total Panjang = " + angka(sC));
-      box.className = "box-hasil";
-      box.innerHTML = "Terbukti: " + AKAR + a + " + " + AKAR + b + " (" + angka(totalSisi) + ") " + BEDA + " " + AKAR + "(" + a + " + " + b + ") (" + angka(sC) + ")";
-    } else {
-      ctx.fillStyle = "#b45309"; ctx.font = "bold 14px Arial";
-      ctx.fillText("Tebak dulu hasilnya, lalu klik 'Tampilkan Persegi Gabungan'!", 700, 55);
-      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2.5;
-      ctx.strokeRect(630, alasY - 140, 140, 140);
-      ctx.fillStyle = "#475569"; ctx.font = "bold 42px Arial";
-      ctx.fillText("?", 700, alasY - 55);
-      box.className = "box-hasil box-tanya";
-      box.innerHTML = "Menurutmu, apakah " + AKAR + a + " + " + AKAR + b + " (" + angka(totalSisi) + ") sama dengan " + AKAR + "(" + a + " + " + b + ")?";
+      ctx.beginPath();
+      ctx.moveTo(x, y + i * step);
+      ctx.lineTo(x + size, y + i * step);
+      ctx.stroke();
     }
   }
-  gambar();
-</script>
-</body>
-</html>
+
+  function draw() {
+    const a = parseInt(sliderA.value);
+    const b = parseInt(sliderB.value);
+
+    const sA = Math.sqrt(a);
+    const sB = Math.sqrt(b);
+    const sC = Math.sqrt(a + b);
+
+    document.getElementById('valA').innerText = a;
+    document.getElementById('valA2').innerText = a;
+    document.getElementById('sideAVal').innerText = formatNum(sA);
+
+    document.getElementById('valB').innerText = b;
+    document.getElementById('valB2').innerText = b;
+    document.getElementById('sideBVal').innerText = formatNum(sB);
+
+    const sumSides = sA + sB;
+    const scale = 30;
+    const baseY = 315;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Garis pemisah vertikal di tengah
+    ctx.strokeStyle = "#94a3b8";
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(490, 15);
+    ctx.lineTo(490, 395);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // ================= BAGIAN KIRI: PERSEGI A + PERSEGI B =================
+    const wA = sA * scale;
+    const wB = sB * scale;
+    const gapLeft = 12;
+    const totalGroupLeft = wA + gapLeft + wB;
+    const startXLeft = 245 - totalGroupLeft / 2;
+
+    // Judul Kiri
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 17px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("1. Penjumlahan Bentuk Akar: √" + a + " + √" + b, 245, 34);
+    ctx.fillStyle = "#334155";
+    ctx.font = "600 15px Segoe UI, sans-serif";
+    ctx.fillText("Menjumlahkan panjang sisi = " + formatNum(sA) + " + " + formatNum(sB) + " = " + formatNum(sumSides), 245, 58);
+
+    // Persegi A (Bold Royal Blue)
+    ctx.fillStyle = "#2563eb";
+    ctx.strokeStyle = "#1e3a8a";
+    ctx.lineWidth = 3;
+    ctx.fillRect(startXLeft, baseY - wA, wA, wA);
+    drawGrid(startXLeft, baseY - wA, wA, sA);
+    ctx.strokeRect(startXLeft, baseY - wA, wA, wA);
+
+    ctx.fillStyle = "#1e3a8a";
+    ctx.font = "700 14px Segoe UI, sans-serif";
+    ctx.fillText("L = " + a, startXLeft + wA / 2, baseY - wA - 8);
+    ctx.fillText("√" + a, startXLeft + wA / 2, baseY + 21);
+
+    // Persegi B (Bold Emerald Green)
+    const startXB = startXLeft + wA + gapLeft;
+    ctx.fillStyle = "#10b981";
+    ctx.strokeStyle = "#065f46";
+    ctx.lineWidth = 3;
+    ctx.fillRect(startXB, baseY - wB, wB, wB);
+    drawGrid(startXB, baseY - wB, wB, sB);
+    ctx.strokeRect(startXB, baseY - wB, wB, wB);
+
+    ctx.fillStyle = "#065f46";
+    ctx.font = "700 14px Segoe UI, sans-serif";
+    ctx.fillText("L = " + b, startXB + wB / 2, baseY - wB - 8);
+    ctx.fillText("√" + b, startXB + wB / 2, baseY + 21);
+
+    // Garis Total Gabungan Sisi Kiri
+    drawDimensionLine(startXLeft, startXB + wB, baseY + 46, "Total Panjang = " + formatNum(sumSides), "#0f172a");
+
+    // ================= BAGIAN KANAN: PERSEGI GABUNGAN C =================
+    const wC = sC * scale;
+    const startXRight = 715 - wC / 2;
+    const conclusionBox = document.getElementById('conclusionBox');
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 17px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
