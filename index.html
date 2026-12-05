@@ -26,7 +26,7 @@
     }
     header h1 {
       margin: 0;
-      font-size: 26px;
+      font-size: 25px;
       color: #090d16;
       font-weight: 800;
     }
@@ -51,11 +51,6 @@
       font-weight: 700;
       padding: 6px 18px;
       border-radius: 20px;
-      animation: bounce 1.8s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
     }
     .slider-row {
       display: flex;
@@ -78,7 +73,7 @@
     input[type="range"] {
       width: 100%;
       cursor: pointer;
-      height: 8px;
+      height: 10px;
       border-radius: 5px;
     }
     #sliderA {
@@ -111,12 +106,10 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 700;
-      transition: all 0.2s ease;
     }
     button:hover {
       background: #1e293b;
       color: #ffffff;
-      transform: translateY(-1px);
     }
     button.btn-toggle {
       background: #6d28d9;
@@ -147,7 +140,6 @@
       font-size: 18px;
       font-weight: 800;
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.25);
     }
     .conclusion.hidden-mode {
       background: #b45309;
@@ -165,13 +157,13 @@
 
   <div class="card">
     <div class="hint-wrapper">
-      <div class="hint-badge" id="hintBadge">&#128073; Coba geser pengatur luas persegi di bawah ini!</div>
+      <div class="hint-badge" id="hintBadge">Coba geser pengatur luas persegi di bawah ini!</div>
     </div>
 
     <div class="slider-row">
       <div class="slider-label">Persegi A (Biru) - Luas a = <span id="valA">9</span></div>
       <div class="slider-input">
-        <input type="range" id="sliderA" min="1" max="36" value="9" step="1">
+        <input type="range" id="sliderA" min="1" max="36" value="9" step="1" oninput="handleSlide()" onchange="handleSlide()">
       </div>
       <div class="slider-side">Panjang sisi: <strong>&radic;<span id="valA2">9</span> = <span id="sideAVal">3</span></strong></div>
     </div>
@@ -179,16 +171,16 @@
     <div class="slider-row">
       <div class="slider-label">Persegi B (Hijau) - Luas b = <span id="valB">16</span></div>
       <div class="slider-input">
-        <input type="range" id="sliderB" min="1" max="36" value="16" step="1">
+        <input type="range" id="sliderB" min="1" max="36" value="16" step="1" oninput="handleSlide()" onchange="handleSlide()">
       </div>
       <div class="slider-side">Panjang sisi: <strong>&radic;<span id="valB2">16</span> = <span id="sideBVal">4</span></strong></div>
     </div>
 
     <div class="presets">
-      <button onclick="setValues(9, 16)">Kuadrat Sempurna (9 &amp; 16)</button>
-      <button onclick="setValues(2, 3)">Akar Irasional (2 &amp; 3)</button>
-      <button onclick="setValues(5, 5)">Bilangan Sama (5 &amp; 5)</button>
-      <button class="btn-toggle" onclick="toggleRight()" id="btnToggle">&#128065; Sembunyikan Persegi Gabungan</button>
+      <button type="button" onclick="setValues(9, 16)">Kuadrat Sempurna (9 &amp; 16)</button>
+      <button type="button" onclick="setValues(2, 3)">Akar Irasional (2 &amp; 3)</button>
+      <button type="button" onclick="setValues(5, 5)">Bilangan Sama (5 &amp; 5)</button>
+      <button type="button" class="btn-toggle" onclick="toggleRight()" id="btnToggle">Sembunyikan Persegi Gabungan</button>
     </div>
   </div>
 
@@ -204,51 +196,50 @@
 </div>
 
 <script>
-  const canvas = document.getElementById('peragaCanvas');
-  const ctx = canvas.getContext('2d');
-  const sliderA = document.getElementById('sliderA');
-  const sliderB = document.getElementById('sliderB');
-  const hintBadge = document.getElementById('hintBadge');
-  let showRight = true;
-  let userInteracted = false;
+  var showRight = true;
+  var userInteracted = false;
+  var AKAR = "\u221A";
+  var TIDAK_SAMA = "\u2260";
 
   function markInteracted() {
     if (!userInteracted) {
       userInteracted = true;
+      var hintBadge = document.getElementById("hintBadge");
       hintBadge.style.background = "#047857";
-      hintBadge.style.color = "#ffffff";
       hintBadge.style.borderColor = "#064e3b";
-      hintBadge.style.animation = "none";
-      hintBadge.innerHTML = "&#10004; Bagus! Bandingkan total panjang alas kiri dan kanan.";
+      hintBadge.innerHTML = "Bagus! Bandingkan total panjang alas kiri dan kanan.";
     }
+  }
+
+  function handleSlide() {
+    markInteracted();
+    draw();
   }
 
   function setValues(a, b) {
     markInteracted();
-    sliderA.value = a;
-    sliderB.value = b;
+    document.getElementById("sliderA").value = a;
+    document.getElementById("sliderB").value = b;
     draw();
   }
 
   function toggleRight() {
     markInteracted();
     showRight = !showRight;
-    document.getElementById('btnToggle').innerHTML = showRight 
-      ? "&#128065; Sembunyikan Persegi Gabungan" 
-      : "&#128065; Tampilkan Persegi Gabungan";
+    document.getElementById("btnToggle").innerHTML = showRight ? "Sembunyikan Persegi Gabungan" : "Tampilkan Persegi Gabungan";
     draw();
   }
 
   function formatNum(num) {
-    return Number.isInteger(num) ? num.toString() : num.toFixed(2);
+    return (num % 1 === 0) ? num.toString() : num.toFixed(2);
   }
 
-  function drawGrid(x, y, size, countSide) {
-    if (!Number.isInteger(countSide) || countSide > 10) return;
+  function drawGrid(ctx, x, y, size, countSide) {
+    if (countSide % 1 !== 0 || countSide > 10) return;
     ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
     ctx.lineWidth = 2;
-    const step = size / countSide;
-    for (let i = 1; i < countSide; i++) {
+    var step = size / countSide;
+    for (var i = 1; i < countSide; i++) {
       ctx.beginPath();
       ctx.moveTo(x + i * step, y);
       ctx.lineTo(x + i * step, y + size);
@@ -261,29 +252,48 @@
     }
   }
 
+  function drawDimensionLine(ctx, x1, x2, y, label) {
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, y - 7);
+    ctx.lineTo(x1, y + 7);
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.moveTo(x2, y - 7);
+    ctx.lineTo(x2, y + 7);
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(label, (x1 + x2) / 2, y + 23);
+  }
+
   function draw() {
-    const a = parseInt(sliderA.value);
-    const b = parseInt(sliderB.value);
+    var canvas = document.getElementById("peragaCanvas");
+    var ctx = canvas.getContext("2d");
+    var a = parseInt(document.getElementById("sliderA").value, 10);
+    var b = parseInt(document.getElementById("sliderB").value, 10);
 
-    const sA = Math.sqrt(a);
-    const sB = Math.sqrt(b);
-    const sC = Math.sqrt(a + b);
+    var sA = Math.sqrt(a);
+    var sB = Math.sqrt(b);
+    var sC = Math.sqrt(a + b);
 
-    document.getElementById('valA').innerText = a;
-    document.getElementById('valA2').innerText = a;
-    document.getElementById('sideAVal').innerText = formatNum(sA);
+    document.getElementById("valA").innerHTML = a;
+    document.getElementById("valA2").innerHTML = a;
+    document.getElementById("sideAVal").innerHTML = formatNum(sA);
 
-    document.getElementById('valB').innerText = b;
-    document.getElementById('valB2').innerText = b;
-    document.getElementById('sideBVal').innerText = formatNum(sB);
+    document.getElementById("valB").innerHTML = b;
+    document.getElementById("valB2").innerHTML = b;
+    document.getElementById("sideBVal").innerHTML = formatNum(sB);
 
-    const sumSides = sA + sB;
-    const scale = 30;
-    const baseY = 315;
+    var sumSides = sA + sB;
+    var scale = 30;
+    var baseY = 315;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Garis pemisah vertikal di tengah
     ctx.strokeStyle = "#94a3b8";
     ctx.setLineDash([6, 6]);
     ctx.lineWidth = 2;
@@ -293,57 +303,51 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // ================= BAGIAN KIRI: PERSEGI A + PERSEGI B =================
-    const wA = sA * scale;
-    const wB = sB * scale;
-    const gapLeft = 12;
-    const totalGroupLeft = wA + gapLeft + wB;
-    const startXLeft = 245 - totalGroupLeft / 2;
+    var wA = sA * scale;
+    var wB = sB * scale;
+    var gapLeft = 12;
+    var totalGroupLeft = wA + gapLeft + wB;
+    var startXLeft = 245 - totalGroupLeft / 2;
 
-    // Judul Kiri
     ctx.fillStyle = "#0f172a";
-    ctx.font = "800 17px Segoe UI, sans-serif";
+    ctx.font = "bold 17px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("1. Penjumlahan Bentuk Akar: √" + a + " + √" + b, 245, 34);
+    ctx.fillText("1. Penjumlahan Bentuk Akar: " + AKAR + a + " + " + AKAR + b, 245, 34);
     ctx.fillStyle = "#334155";
-    ctx.font = "600 15px Segoe UI, sans-serif";
+    ctx.font = "600 15px sans-serif";
     ctx.fillText("Menjumlahkan panjang sisi = " + formatNum(sA) + " + " + formatNum(sB) + " = " + formatNum(sumSides), 245, 58);
 
-    // Persegi A (Bold Royal Blue)
     ctx.fillStyle = "#2563eb";
     ctx.strokeStyle = "#1e3a8a";
     ctx.lineWidth = 3;
     ctx.fillRect(startXLeft, baseY - wA, wA, wA);
-    drawGrid(startXLeft, baseY - wA, wA, sA);
+    drawGrid(ctx, startXLeft, baseY - wA, wA, sA);
     ctx.strokeRect(startXLeft, baseY - wA, wA, wA);
 
     ctx.fillStyle = "#1e3a8a";
-    ctx.font = "700 14px Segoe UI, sans-serif";
+    ctx.font = "bold 14px sans-serif";
     ctx.fillText("L = " + a, startXLeft + wA / 2, baseY - wA - 8);
-    ctx.fillText("√" + a, startXLeft + wA / 2, baseY + 21);
+    ctx.fillText(AKAR + a, startXLeft + wA / 2, baseY + 21);
 
-    // Persegi B (Bold Emerald Green)
-    const startXB = startXLeft + wA + gapLeft;
+    var startXB = startXLeft + wA + gapLeft;
     ctx.fillStyle = "#10b981";
     ctx.strokeStyle = "#065f46";
     ctx.lineWidth = 3;
     ctx.fillRect(startXB, baseY - wB, wB, wB);
-    drawGrid(startXB, baseY - wB, wB, sB);
+    drawGrid(ctx, startXB, baseY - wB, wB, sB);
     ctx.strokeRect(startXB, baseY - wB, wB, wB);
 
     ctx.fillStyle = "#065f46";
-    ctx.font = "700 14px Segoe UI, sans-serif";
+    ctx.font = "bold 14px sans-serif";
     ctx.fillText("L = " + b, startXB + wB / 2, baseY - wB - 8);
-    ctx.fillText("√" + b, startXB + wB / 2, baseY + 21);
+    ctx.fillText(AKAR + b, startXB + wB / 2, baseY + 21);
 
-    // Garis Total Gabungan Sisi Kiri
-    drawDimensionLine(startXLeft, startXB + wB, baseY + 46, "Total Panjang = " + formatNum(sumSides), "#0f172a");
+    drawDimensionLine(ctx, startXLeft, startXB + wB, baseY + 46, "Total Panjang = " + formatNum(sumSides));
 
-    // ================= BAGIAN KANAN: PERSEGI GABUNGAN C =================
-    const wC = sC * scale;
-    const startXRight = 715 - wC / 2;
-    const conclusionBox = document.getElementById('conclusionBox');
+    var wC = sC * scale;
+    var startXRight = 715 - wC / 2;
+    var conclusionBox = document.getElementById("conclusionBox");
 
     ctx.fillStyle = "#0f172a";
-    ctx.font = "800 17px Segoe UI, sans-serif";
+    ctx.font = "bold 17px sans-serif";
     ctx.textAlign = "center";
