@@ -1,4 +1,4 @@
-# Peraga Interaktif: Penjumlahan Bentuk Akar vs Akar Penjumlahan
+SquareRoot: Penjumlahan Bentuk Akar vs Akar Penjumlahan
 
 Media pembelajaran interaktif berbasis web untuk mata pelajaran **Matematika SMP Kelas VIII (Fase D)** pada materi **Bentuk Akar**. Media ini dikembangkan sebagai pengganti alat peraga geometri dinamis untuk membantu peserta didik memahami perbedaan konsep antara **Penjumlahan Bentuk Akar ($\sqrt{a} + \sqrt{b}$)** dan **Akar Penjumlahan ($\sqrt{a + b}$)**.
 
